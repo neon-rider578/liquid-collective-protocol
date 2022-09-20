@@ -7,6 +7,7 @@ interface ISharesManagerV1 is IERC20 {
     error BalanceTooLow();
     error AllowanceTooLow(address _from, address _operator, uint256 _allowance, uint256 _value);
     error NullTransfer();
+    error UnauthorizedTransfer(address _from, address _to);
 
     function name() external pure returns (string memory);
     function symbol() external pure returns (string memory);
@@ -21,4 +22,6 @@ interface ISharesManagerV1 is IERC20 {
     function transfer(address _to, uint256 _value) external returns (bool);
     function transferFrom(address _from, address _to, uint256 _value) external returns (bool);
     function approve(address _spender, uint256 _value) external returns (bool success);
+    function increaseAllowance(address _spender, uint256 _additionalValue) external returns (bool success);
+    function decreaseAllowance(address _spender, uint256 _subtractableValue) external returns (bool success);
 }
