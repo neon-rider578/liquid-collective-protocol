@@ -16,12 +16,12 @@ jobs:
         with:
           submodules: recursive
 
-      - name: install foundry
+      - name: Install foundry
         uses: onbjerg/foundry-toolchain@v1
         with:
           version: nightly
 
-      - name: run tests
+      - name: Run tests
         run: forge test --force -vvv --gas-report --no-match-contract HEAVY_FUZZING
         env:
           FOUNDRY_FUZZ_RUNS: 1500
